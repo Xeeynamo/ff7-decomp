@@ -196,6 +196,4 @@ u16 SysMenuSearchItem(u16 item) {
 }
 void SystemMenuAddHpByPartyId(s32 partyId, s32 hp) { NOT_IMPLEMENTED; }
 void SystemMenuAddMpByPartyId(s32 partyId, s32 mp) { NOT_IMPLEMENTED; }
-void SystemMenuAddPartyGold(s32 gold) { NOT_IMPLEMENTED; }
 void SystemMenuDrawDialog(WindowData* windows, s32 count, u_long* ot, s32 buffer) { NOT_IMPLEMENTED; }
-void SystemMenuRemovePartyGold(s32 gold) { NOT_IMPLEMENTED; }
