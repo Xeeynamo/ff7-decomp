@@ -775,9 +775,27 @@ INCLUDE_ASM("asm/us/main/nonmatchings/1F6B4", SysMenuRemoveMpByPartyId);
 
 INCLUDE_ASM("asm/us/main/nonmatchings/1F6B4", SystemMenuAddMpByPartyId);
 
-INCLUDE_ASM("asm/us/main/nonmatchings/1F6B4", SystemMenuRemovePartyGold);
+// Returns the amount that was actually taken
+u32 SystemMenuRemovePartyGold(u32 amount) {
+    u32 gil = Savemap.gil;
 
-INCLUDE_ASM("asm/us/main/nonmatchings/1F6B4", SystemMenuAddPartyGold);
+    if (gil < amount) {
+        Savemap.gil = 0;
+        return gil;
+    }
+    Savemap.gil = gil - amount;
+    return amount;
+}
+
+void SystemMenuAddPartyGold(u32 amount) {
+    u32 sum = Savemap.gil + amount;
+
+    if (sum < Savemap.gil) {
+        Savemap.gil = 0xFFFFFFFF;
+    } else {
+        Savemap.gil = sum;
+    }
+}
 
 s32 SystemMenuGetPartyGold(void) { return Savemap.gil; }
 
